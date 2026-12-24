@@ -5,6 +5,7 @@
 /modules/environments/*/.spack-env/
 /profiles/*
 !/profiles/spack_reannz40001.sh
+!/profiles/spack_own_folder.sh
 *.log
 __pycache__/
 
