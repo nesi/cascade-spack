@@ -6,6 +6,9 @@ Everything needed to install software with Spack for the team on Cascade. The sh
 **How to install something:**
 [Installing Packages on Cascade](https://reannz.atlassian.net/wiki/spaces/RST/pages/5567447058/Installing+Packages+on+Cascade)
 
+**New to Spack, or not sure what to do?** Start with the decision tree in
+[Installing a Package using Spack](https://reannz.atlassian.net/wiki/spaces/RST/pages/5567447097/Installing+a+Package+using+Spack)
+
 In short, from your own clone on a login node, and then from the shared folder once your pull request is merged:
 
 ```bash

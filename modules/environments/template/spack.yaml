@@ -9,7 +9,8 @@ spack:
     # The CPU type of Cascade's login and compute nodes
     all:
       target: [zen4]
-    # The shared Open MPI, which works with PBS on Cascade. Delete this if the software does not use MPI
+    # The shared Open MPI, which works with PBS on Cascade. If the software does not use MPI, delete this
+    # and take @openmpi@/bin out of profile.sh
     mpi:
       require: openmpi@4.1.5 %gcc@12.3.0 fabrics=ucx schedulers=tm
     # Fix versions and options of other packages like this
