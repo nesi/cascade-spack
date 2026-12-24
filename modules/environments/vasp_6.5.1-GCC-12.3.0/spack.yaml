@@ -11,7 +11,7 @@ spack:
     # EasyBuild uses -march=native, which is zen4 on Cascade
     all:
       target: [zen4]
-    # foss-2023a toolchain
+    # Toolchain, with the versions of foss-2023a on Mahuika
     mpi:
       require: openmpi@4.1.5 %gcc@12.3.0 fabrics=ucx schedulers=tm
     blas:
