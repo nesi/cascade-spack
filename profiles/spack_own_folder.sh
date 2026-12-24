@@ -14,6 +14,7 @@ if [ -z "${1:-}" ]; then
 fi
 _own=$(realpath -m "$1")
 case $_own/ in
+  */YOUR_FOLDER/*) echo "Replace YOUR_FOLDER with the name of your own folder" >&2; return 1 ;;
   "$_shared"/*) echo "$_own is in the shared folder. Choose a folder of your own" >&2; return 1 ;;
 esac
 mkdir -p "$_own/config" && _new=$(mktemp -d "$_own/config/new.XXXXXX") || return 1
