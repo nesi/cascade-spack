@@ -17,4 +17,4 @@ modules:
         all: '{name}/{version}-{compiler.name}-{compiler.version}'
         gcc: 'GCC/{version}'
         openmpi%gcc@12.3.0: 'OpenMPI/{version}-GCC-12.3.0'
-        vasp%gcc@12.3.0: 'VASP/{version}-foss-2023a'
+        vasp%gcc@12.3.0: 'VASP/{version}-GCC-12.3.0'
