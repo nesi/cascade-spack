@@ -1,0 +1,16 @@
+packages:
+  all:
+    permissions:
+      read: world
+      write: user
+      group: reannz40001
+  # VASP is licensed, so keep it readable by the group only
+  vasp:
+    permissions:
+      read: group
+  # /opt/pbs no longer ships tm.h, so use the copy in pbs_sdk (see its README)
+  pbspro:
+    externals::
+    - spec: pbspro@2025.2.0.20250218043111
+      prefix: /reannz/project/reannz40001/spack_environments/modules/pbs_sdk
+    buildable: false

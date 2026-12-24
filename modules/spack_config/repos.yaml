@@ -1,0 +1,3 @@
+# Package recipes of this project (VASP 6.5.1 and libraries that Spack 0.23 lacks or has too old)
+repos:
+- /reannz/project/reannz40001/spack_environments/modules/spack_repo

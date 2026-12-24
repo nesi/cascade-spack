@@ -1,0 +1,14 @@
+compilers:
+- compiler:
+    spec: gcc@=12.3.0
+    paths:
+      cc: /reannz/project/reannz40001/spack_environments/modules/install/linux-rocky9-x86_64_v3/gcc-11.5.0/gcc-12.3.0-4o3dgofigfftw6wdur3fzt3j7htwruau/bin/gcc
+      cxx: /reannz/project/reannz40001/spack_environments/modules/install/linux-rocky9-x86_64_v3/gcc-11.5.0/gcc-12.3.0-4o3dgofigfftw6wdur3fzt3j7htwruau/bin/g++
+      f77: /reannz/project/reannz40001/spack_environments/modules/install/linux-rocky9-x86_64_v3/gcc-11.5.0/gcc-12.3.0-4o3dgofigfftw6wdur3fzt3j7htwruau/bin/gfortran
+      fc: /reannz/project/reannz40001/spack_environments/modules/install/linux-rocky9-x86_64_v3/gcc-11.5.0/gcc-12.3.0-4o3dgofigfftw6wdur3fzt3j7htwruau/bin/gfortran
+    flags: {}
+    operating_system: rocky9
+    target: x86_64
+    modules: []
+    environment: {}
+    extra_rpaths: []

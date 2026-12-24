@@ -1,0 +1,4 @@
+# Reuse packages already built in the shared NIWA Spack (read-only)
+upstreams:
+  niwa:
+    install_tree: /opt/niwa/spack/spack_v0.23_2025.05.1/spack/opt/spack

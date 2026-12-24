@@ -1,0 +1,18 @@
+# Made on Cascade by Spack or install.sh
+/modules/install/
+/modules/source_cache/
+/modules/modulefiles/
+/modules/environments/*/.spack-env/
+/profiles/*
+!/profiles/spack_reannz40001.sh
+*.log
+__pycache__/
+
+# This repository is public, so licensed files must never be in it
+*.tgz
+*.tar
+*.tar.*
+*.zip
+POTCAR*
+/modules/manual_sources/*
+!/modules/manual_sources/README.md

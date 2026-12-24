@@ -1,0 +1,4 @@
+tm.h and tm_.h: PBS task-manager headers from OpenPBS v23.06.06 (github.com/openpbs/openpbs, src/include).
+Their licence is the GNU Affero General Public License v3, see LICENSE.
+lib: link to the installed PBS libraries in /opt/pbs/lib.
+Needed because the installed pbspro-client package has libpbs.so but no headers. Used to build Open MPI with PBS support.
