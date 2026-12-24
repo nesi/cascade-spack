@@ -14,7 +14,7 @@ In short, from your own clone on a login node, and then from the shared folder o
 ```
 
 **This repository is public. Never add licensed files, or patches that contain licensed code.** They go in
-[`modules/manual_sources`](modules/manual_sources/README.md), which Git ignores.
+`modules/manual_sources` in the shared folder, which is not part of this repository.
 
 ## What is where
 
@@ -27,6 +27,5 @@ In short, from your own clone on a login node, and then from the shared folder o
 | `modules/spack_config` | Spack settings, compilers, and the NIWA Spack whose packages we reuse |
 | `modules/build` | how GCC 12.3.0 and Open MPI 4.1.5 were built, and the compute node check |
 | `modules/pbs_sdk` | PBS headers that Open MPI needs |
-| `modules/manual_sources` | files Spack cannot download (not in Git) |
 | `profiles` | what users source (made by `install.sh`, not in Git) |
 | `modules/install`, `source_cache`, `modulefiles` | made by Spack (not in Git) |
