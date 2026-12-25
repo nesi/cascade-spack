@@ -1,4 +1,5 @@
-# What you install goes into your home directory
+# What you install goes into your home directory. To install for everyone, run this in the shared folder:
+# spack -c config:install_tree:root:$PWD/modules/install install NAME
 config:
   install_tree:
     root: ~/spack/install

@@ -17,6 +17,5 @@ The steps are on Confluence:
 |---|---|
 | `modules/environments` | what to build for each piece of software (`spack.yaml`) and the exact plan (`spack.lock`). Copy `template` to start |
 | `modules/spack_repo/packages` | our own recipes, used before Spack's |
-| `modules/spack_config` | Spack settings. What you install goes in your home directory, in `~/spack` |
-| `modules/spack_config_everyone` | extra settings to install into the shared folder |
+| `modules/spack_config` | Spack settings, for everyone. What you install goes in your home directory, in `~/spack` |
 | `modules/pbs_sdk` | PBS headers that Open MPI needs |
