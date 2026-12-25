@@ -26,22 +26,7 @@ E=$HERE/modules/environments/$NAME
 if [ -n "$TRIAL" ]; then
   # Same settings as the shared folder, but use the recipes in this copy and build everything in DIR
   OUT=$TRIAL
-  C=$TRIAL/config
-  mkdir -p "$C"
-  cp -r "$HERE/modules/spack_config/." "$C"
-  cat > "$C/config.yaml" <<EOC
-config:
-  install_tree:
-    root: $TRIAL/install
-  source_cache: $TRIAL/source_cache
-  build_stage: [$TRIAL/stage]
-EOC
-  printf 'repos:\n- %s\n' "$HERE/modules/spack_repo" > "$C/repos.yaml"
-  # The shared folder goes first, because Spack only finds its dependencies in the folders listed after it
-  sed -i "s#^upstreams:#upstreams:\n  reannz40001:\n    install_tree: $SHARED/modules/install#" "$C/upstreams.yaml"
-  sed -i "s#$SHARED/modules/modulefiles#$TRIAL/modulefiles#" "$C/modules.yaml"
-  . "$HERE/profiles/spack_reannz40001.sh"
-  export SPACK_USER_CONFIG_PATH=$C
+  . "$HERE/profiles/spack_own_folder.sh" "$TRIAL"
   spack -e "$E" concretize -f   # plan again from spack.yaml, and write the exact plan to spack.lock
 else
   OUT=$HERE
@@ -55,13 +40,20 @@ else
   bash "$HERE/modules/build/1b_fix_libgcc_12.3.0.sh"
 fi
 
+# profile.sh can only use packages that are in the plan. Check that now, not after a long build
+USED=$(grep -v '^ *#' "$E/profile.sh" | grep -oE '@[a-z0-9-]+@' | tr -d @ | sort -u || true)
+for p in $USED; do
+  grep -qE "\"name\": ?\"$p\"" "$E/spack.lock" ||
+    stop "profile.sh uses @$p@, but $p is not part of this software. Take it out of $E/profile.sh, or add $p to spack.yaml"
+done
+
 # 8 jobs, because the login nodes limit each user to 8 CPUs
 nice -n 10 spack -e "$E" install --no-cache --show-log-on-error -j 8
 bash "$HERE/modules/build/check_compute_nodes.sh" $(spack -e "$E" find --format '{prefix}' | grep "^$OUT/")
 
 # The profile users source: profile.sh with @package@ replaced by the folder of that package
 text=$(cat "$E/profile.sh")
-for p in $(grep -v '^ *#' "$E/profile.sh" | grep -oE '@[a-z0-9-]+@' | tr -d @ | sort -u); do
+for p in $USED; do
   text=${text//@$p@/$(spack -e "$E" location -i "$p")}
 done
 mkdir -p "$OUT/profiles"

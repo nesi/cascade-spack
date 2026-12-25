@@ -7,4 +7,8 @@
 #   mpirun PROGRAM
 # ncpus is twice the number of ranks, because PBS counts hardware threads and a core has two.
 
+# Open MPI was built with a newer UCX, its network library, than the compute nodes have. It works there, but UCX
+# would print two warnings for every MPI rank. This hides them and still shows errors
+export UCX_LOG_LEVEL=${UCX_LOG_LEVEL:-error}
+
 export PATH=@NAME@/bin:@openmpi@/bin:$PATH
