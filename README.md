@@ -13,10 +13,11 @@ The steps are on Confluence:
 **This repository is public. Never add licensed files, or patches that contain licensed code.** They go in
 `modules/manual_sources` in the shared folder, which is not part of this repository.
 
-| Folder in `modules` | Contents |
+| Folder | Contents |
 |---|---|
-| `environments` | what to build for each piece of software (`spack.yaml`) and the exact plan (`spack.lock`). Copy `template` to start |
-| `spack_repo/packages` | our own recipes, used before Spack's |
-| `spack_config` | Spack settings. What you install goes in your own folder |
-| `spack_config_everyone` | extra settings to install into the shared folder |
-| `pbs_sdk` | PBS headers that Open MPI needs |
+| `users/USERNAME` | what each person installs for themselves, and their copy of this repository (not in Git) |
+| `modules/environments` | what to build for each piece of software (`spack.yaml`) and the exact plan (`spack.lock`). Copy `template` to start |
+| `modules/spack_repo/packages` | our own recipes, used before Spack's |
+| `modules/spack_config` | Spack settings. What you install goes in your own folder |
+| `modules/spack_config_everyone` | extra settings to install into the shared folder |
+| `modules/pbs_sdk` | PBS headers that Open MPI needs |
