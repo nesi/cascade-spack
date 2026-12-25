@@ -1,0 +1,4 @@
+# The two colons replace the list in spack_config, because the team's folder is the one being installed into
+upstreams::
+  niwa:
+    install_tree: /opt/niwa/spack/spack_v0.23_2025.05.1/spack/opt/spack

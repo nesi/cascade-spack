@@ -1,4 +1,7 @@
+# What you install goes into a folder of your own. Spack replaces $user with your username on Cascade
 config:
   install_tree:
-    root: /reannz/project/reannz40001/spack_environments/modules/install
-  source_cache: /reannz/project/reannz40001/spack_environments/modules/source_cache
+    root: /reannz/project/reannz40001/spack_environments/users/$user/install
+  source_cache: /reannz/project/reannz40001/spack_environments/users/$user/source_cache
+  # The login nodes limit each person to 8 CPUs
+  build_jobs: 8

@@ -1,3 +1,4 @@
-# Package recipes of this project (VASP 6.5.1 and libraries that Spack 0.23 lacks or has too old)
+# Our own recipes, for software that Spack 0.23 lacks or has too old. The path starts from this folder, so a
+# copy of the repository uses the recipes in that copy
 repos:
-- /reannz/project/reannz40001/spack_environments/modules/spack_repo
+- ../spack_repo
