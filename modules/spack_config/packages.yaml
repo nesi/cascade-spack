@@ -1,5 +1,8 @@
 packages:
+  # Prefer GCC 12.3.0, and build for the CPU type of Cascade's login and compute nodes
   all:
+    compiler: [gcc@12.3.0]
+    target: [zen4]
     permissions:
       read: world
       write: user
@@ -8,6 +11,18 @@ packages:
   vasp:
     permissions:
       read: group
+  # The shared Open MPI, which works with PBS on Cascade
+  mpi:
+    require: openmpi@4.1.5 %gcc@12.3.0 fabrics=ucx schedulers=tm
+  # HDF5 cannot find the original Szip with CMake, and libaec replaces it
+  szip:
+    require: libaec
+  # A build tool, so use the one that is already on Cascade
+  rsync:
+    externals:
+    - spec: rsync@3.2.3
+      prefix: /usr
+    buildable: false
   # /opt/pbs no longer ships tm.h, so use the copy in pbs_sdk (see its README)
   pbspro:
     externals::

@@ -108,21 +108,27 @@ class Vasp(MakefilePackage):
     depends_on("fortran", type="build")
     depends_on("rsync", type="build")
 
+    # The versions and options of foss-2023a and VASP-6.5.1-foss-2023a.eb on Mahuika
     depends_on("mpi", type=("build", "link", "run"))
     depends_on("scalapack")
-    depends_on("flexiblas")
-    depends_on("fftw@3: +openmp")
-    depends_on("hdf5 +fortran +mpi")
+    depends_on("netlib-scalapack@2.2.0")
+    # Everything uses FlexiBLAS for BLAS and LAPACK, not the OpenBLAS below it
+    depends_on("flexiblas@3.3.1")
+    requires("^[virtuals=blas,lapack] flexiblas")
+    depends_on("fftw@3.3.10 +mpi +openmp precision=float,double,long_double")
+    depends_on("hdf5@1.14.3 +cxx +fortran +hl +mpi +szip")
     # VASP calls the Wannier90 library, which only works without MPI
-    depends_on("wannier90@3: ~shared ~mpi")
-    # with libxc 6, VASP stops at meta-GGAs such as SCAN unless this is off
-    depends_on("libxc@6.2.2 ~fhc")
-    depends_on("dftd4")
-    depends_on("multicharge")
-    depends_on("mctc-lib")
-    depends_on("libbeef")
+    depends_on("wannier90@3.1.0 ~shared ~mpi")
+    # with libxc 6, VASP stops at meta-GGAs such as SCAN unless fhc is off
+    depends_on("libxc@6.2.2 +kxc +lxc ~fhc")
+    depends_on("dftd4@3.7.0")
+    depends_on("multicharge@0.3.0")
+    depends_on("mctc-lib@0.5.1")
+    depends_on("libbeef@0.1.1-r16")
+    # The EasyBuild module loads this too, but VASP does not use it
+    depends_on("json-fortran@9.3.1", type="run")
 
-    requires("%gcc")
+    requires("%gcc@12.3.0")
 
     sanity_check_is_file = ["bin/vasp_std", "bin/vasp_gam", "bin/vasp_ncl"]
 

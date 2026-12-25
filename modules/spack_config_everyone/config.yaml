@@ -1,5 +1,0 @@
-# Extra settings for installing for everyone: spack -C modules/spack_config_everyone ... install
-config:
-  install_tree:
-    root: /reannz/project/reannz40001/spack_environments/modules/install
-  source_cache: /reannz/project/reannz40001/spack_environments/modules/source_cache
