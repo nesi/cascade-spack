@@ -1,11 +1,8 @@
-# Made on Cascade by Spack or install.sh
+# Made on Cascade by Spack
 /modules/install/
 /modules/source_cache/
 /modules/modulefiles/
 /modules/environments/*/.spack-env/
-/profiles/*
-!/profiles/spack_reannz40001.sh
-!/profiles/spack_own_folder.sh
 *.log
 __pycache__/
 

@@ -169,6 +169,11 @@ class Vasp(MakefilePackage):
         install_tree("bin", prefix.bin)
         install("makefile.include", prefix)
 
+    def setup_run_environment(self, env):
+        # Open MPI was built with a newer UCX, its network library, than the compute nodes have. It works
+        # there, but UCX would print two warnings for every MPI rank. This still shows errors
+        env.set("UCX_LOG_LEVEL", "error")
+
     @property
     def download_instr(self):
         return f"VASP is licensed. Put vasp.{self.version}.tgz, vtstcode-213.tgz and the patches in {SOURCES}"

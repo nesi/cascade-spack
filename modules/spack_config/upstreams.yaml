@@ -1,4 +1,7 @@
-# Reuse packages already built in the shared NIWA Spack (read-only)
+# Use what is already installed for the team, and by NIWA. The team's folder goes first, because Spack only finds
+# its dependencies in the folders listed after it
 upstreams:
+  reannz40001:
+    install_tree: /reannz/project/reannz40001/spack_environments/modules/install
   niwa:
     install_tree: /opt/niwa/spack/spack_v0.23_2025.05.1/spack/opt/spack
