@@ -30,8 +30,8 @@ class Flexiblas(CMakePackage):
     depends_on("cxx", type="build")
     depends_on("fortran", type="build")
     depends_on("cmake@3.14:", type="build")
-    depends_on("openblas threads=openmp")
-    depends_on("blis threads=openmp +cblas")
+    depends_on("openblas@0.3.23 threads=openmp")
+    depends_on("blis@0.9.0 threads=openmp +cblas")
 
     def cmake_args(self):
         openblas, blis = self.spec["openblas"].prefix, self.spec["blis"].prefix

@@ -3,7 +3,6 @@
 /modules/install/
 /modules/source_cache/
 /modules/modulefiles/
-/modules/environments/*/.spack-env/
 *.log
 __pycache__/
 
