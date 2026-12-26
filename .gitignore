@@ -17,6 +17,8 @@
 
 __pycache__/
 *.log
+# Left by vim while a file is open
+.*.sw?
 
 # This repository is public, so licensed files must never be in it
 *.tgz
