@@ -1,11 +1,22 @@
-# Made on Cascade, by people and Spack
-/users/
-/modules/install/
-/modules/source_cache/
-/modules/modulefiles/
-/modules/environments/*/.spack-env/
-*.log
+# Only the files for installing and uninstalling packages belong on GitHub. Everything is ignored except what is
+# listed here with a !, so builds, installed software, downloads and logs cannot be added by accident
+/*
+!/.gitignore
+!/README.md
+!/modules/
+/modules/*
+!/modules/environments/
+!/modules/pbs_sdk/
+!/modules/spack_config/
+!/modules/spack_repo/
+
+# An environment is only its spack.yaml and spack.lock
+/modules/environments/*/*
+!/modules/environments/*/spack.yaml
+!/modules/environments/*/spack.lock
+
 __pycache__/
+*.log
 
 # This repository is public, so licensed files must never be in it
 *.tgz
@@ -13,4 +24,3 @@ __pycache__/
 *.tar.*
 *.zip
 POTCAR*
-/modules/manual_sources/

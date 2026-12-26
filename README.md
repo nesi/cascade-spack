@@ -8,10 +8,13 @@ The steps are on Confluence:
 - [Installing a Package using Spack](https://reannz.atlassian.net/wiki/spaces/RST/pages/5567447097/Installing+a+Package+using+Spack):
   start here, to use software or install it for yourself
 - [Installing Packages on Cascade](https://reannz.atlassian.net/wiki/spaces/RST/pages/5567447058/Installing+Packages+on+Cascade):
-  install it for everyone
+  install it for everyone, or uninstall it
 
 **This repository is public. Never add licensed files, or patches that contain licensed code.** They go in
 `modules/manual_sources` in the shared folder, which is not part of this repository.
+
+Only the files for installing and uninstalling packages belong here. Builds, installed software, downloads and logs stay on
+Cascade, and `.gitignore` keeps them out.
 
 | Folder | Contents |
 |---|---|
