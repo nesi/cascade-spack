@@ -1,0 +1,25 @@
+# The foss 2023a toolchain, with the versions of foss/2023a on Mahuika. It includes gompi 2023a
+spack:
+  specs:
+  - foss@2023a %gcc@12.3.0
+  concretizer:
+    unify: true
+    duplicates:
+      strategy: full
+  view: false
+  packages:
+    # The CPU type of Cascade's login and compute nodes
+    all:
+      target: [zen4]
+    # The system's ssh, which Open MPI only needs outside PBS jobs
+    openssh:
+      externals:
+      - spec: openssh@8.7p1
+        prefix: /usr
+      buildable: false
+    # The system's Python, which is only used while building
+    python:
+      externals:
+      - spec: python@3.9.18
+        prefix: /usr
+      buildable: false

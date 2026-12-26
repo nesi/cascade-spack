@@ -13,7 +13,7 @@ packages:
       read: group
   # The shared Open MPI, which works with PBS on Cascade
   mpi:
-    require: openmpi@4.1.5 %gcc@12.3.0 fabrics=ucx schedulers=tm
+    require: openmpi@4.1.5 %gcc@12.3.0 fabrics=ucx,ucc schedulers=tm
   # HDF5 cannot find the original Szip with CMake, and libaec replaces it
   szip:
     require: libaec
@@ -28,4 +28,16 @@ packages:
     externals::
     - spec: pbspro@2025.2.0.20250218043111
       prefix: /reannz/project/reannz40001/spack_environments/modules/pbs_sdk
+    buildable: false
+  # The InfiniBand libraries that come with Cascade's network driver
+  rdma-core:
+    externals:
+    - spec: rdma-core@54.0
+      prefix: /usr
+    buildable: false
+  # Fast memory sharing inside a node, which also comes with the driver
+  xpmem:
+    externals:
+    - spec: xpmem@2.7.4~kernel-module
+      prefix: /usr
     buildable: false
