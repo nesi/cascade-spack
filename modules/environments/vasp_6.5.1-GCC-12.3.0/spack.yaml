@@ -2,8 +2,6 @@
 spack:
   specs:
   - vasp@6.5.1 %gcc@12.3.0
-  # Loaded by the EasyBuild module, but mctc-lib 0.5.1 no longer uses it
-  - json-fortran@9.3.1 %gcc@12.3.0
   concretizer:
     unify: true
   view: false
