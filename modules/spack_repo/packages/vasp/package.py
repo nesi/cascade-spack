@@ -125,8 +125,6 @@ class Vasp(MakefilePackage):
     depends_on("multicharge@0.3.0")
     depends_on("mctc-lib@0.5.1")
     depends_on("libbeef@0.1.1-r16")
-    # The EasyBuild module loads this too, but VASP does not use it
-    depends_on("json-fortran@9.3.1", type="run")
 
     requires("%gcc@12.3.0")
 
