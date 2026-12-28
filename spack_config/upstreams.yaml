@@ -2,6 +2,6 @@
 # its dependencies in the folders listed after it
 upstreams:
   reannz40001:
-    install_tree: /reannz/project/reannz40001/spack_environments/install
+    install_tree: /reannz/project/reannz40001/spack/install
   niwa:
     install_tree: /opt/niwa/spack/spack_v0.23_2025.05.1/spack/opt/spack

@@ -13,10 +13,10 @@ spack:
   - compiler:
       spec: aocc@=5.0.0
       paths:
-        cc: /reannz/project/reannz40001/spack_environments/install/linux-rocky9-zen4/gcc-12.3.0/aocc-5.0.0-pvzoj4szpaa63p7yofqyxsffcuubtszn/bin/clang
-        cxx: /reannz/project/reannz40001/spack_environments/install/linux-rocky9-zen4/gcc-12.3.0/aocc-5.0.0-pvzoj4szpaa63p7yofqyxsffcuubtszn/bin/clang++
-        f77: /reannz/project/reannz40001/spack_environments/install/linux-rocky9-zen4/gcc-12.3.0/aocc-5.0.0-pvzoj4szpaa63p7yofqyxsffcuubtszn/bin/flang
-        fc: /reannz/project/reannz40001/spack_environments/install/linux-rocky9-zen4/gcc-12.3.0/aocc-5.0.0-pvzoj4szpaa63p7yofqyxsffcuubtszn/bin/flang
+        cc: /reannz/project/reannz40001/spack/install/linux-rocky9-zen4/gcc-12.3.0/aocc-5.0.0-pvzoj4szpaa63p7yofqyxsffcuubtszn/bin/clang
+        cxx: /reannz/project/reannz40001/spack/install/linux-rocky9-zen4/gcc-12.3.0/aocc-5.0.0-pvzoj4szpaa63p7yofqyxsffcuubtszn/bin/clang++
+        f77: /reannz/project/reannz40001/spack/install/linux-rocky9-zen4/gcc-12.3.0/aocc-5.0.0-pvzoj4szpaa63p7yofqyxsffcuubtszn/bin/flang
+        fc: /reannz/project/reannz40001/spack/install/linux-rocky9-zen4/gcc-12.3.0/aocc-5.0.0-pvzoj4szpaa63p7yofqyxsffcuubtszn/bin/flang
       flags: {}
       operating_system: rocky9
       target: x86_64
