@@ -1,0 +1,48 @@
+packages:
+  # Prefer GCC 12.3.0, and build for the CPU type of Cascade's login and compute nodes
+  all:
+    compiler: [gcc@12.3.0]
+    target: [zen4]
+    permissions:
+      read: world
+      write: user
+      group: reannz40001
+  # VASP is licensed, so keep it readable by the group only
+  vasp:
+    permissions:
+      read: group
+  # The shared Open MPI, which works with PBS on Cascade
+  mpi:
+    require: openmpi@4.1.5 %gcc@12.3.0
+  # HDF5 cannot find the original Szip with CMake, and libaec replaces it
+  szip:
+    require: libaec
+  # A build tool, so use the one that is already on Cascade
+  rsync:
+    externals:
+    - spec: rsync@3.2.3
+      prefix: /usr
+    buildable: false
+  # /opt/pbs no longer ships tm.h, so use the copy in pbs_sdk
+  pbspro:
+    externals::
+    - spec: pbspro@2025.2.0.20250218043111
+      prefix: /reannz/project/reannz40001/spack_environments/pbs_sdk
+    buildable: false
+  # The InfiniBand libraries that come with Cascade's network driver
+  rdma-core:
+    externals:
+    - spec: rdma-core@54.0
+      prefix: /usr
+    buildable: false
+  # Fast memory sharing inside a node, which also comes with the driver
+  xpmem:
+    externals:
+    - spec: xpmem@2.7.4~kernel-module
+      prefix: /usr
+    buildable: false
+  # NIWA has these for an older CPU type. VASP uses them while it runs, so build them for Zen 4
+  libaec:
+    require: target=zen4
+  numactl:
+    require: target=zen4

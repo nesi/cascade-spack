@@ -1,0 +1,4 @@
+# Our own recipes, for software that Spack 0.23 lacks or has too old. The path starts from this folder, so a
+# copy of the repository uses the recipes in that copy
+repos:
+- ../spack_repo

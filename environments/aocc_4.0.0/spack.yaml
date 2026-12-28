@@ -1,0 +1,9 @@
+spack:
+  specs:
+  - aocc@4.0.0 +license-agreed %gcc@12.3.0
+  concretizer:
+    unify: true
+  view: false
+  packages:
+    all:
+      target: [zen4]

@@ -1,0 +1,81 @@
+# VASP 6.5.1 for CPUs with AMD's compiler (AOCC) and libraries (AOCL). Install aocc_5.0.0 first.
+# There is no DFT-D4, because AOCC builds one that gives wrong results
+spack:
+  specs:
+  - vasp@6.5.1 %aocc@5.0.0
+  concretizer:
+    unify: true
+    duplicates:
+      strategy: full
+  view: false
+  # Only here, so that nothing else is built with it by accident
+  compilers:
+  - compiler:
+      spec: aocc@=5.0.0
+      paths:
+        cc: /reannz/project/reannz40001/spack_environments/install/linux-rocky9-zen4/gcc-12.3.0/aocc-5.0.0-pvzoj4szpaa63p7yofqyxsffcuubtszn/bin/clang
+        cxx: /reannz/project/reannz40001/spack_environments/install/linux-rocky9-zen4/gcc-12.3.0/aocc-5.0.0-pvzoj4szpaa63p7yofqyxsffcuubtszn/bin/clang++
+        f77: /reannz/project/reannz40001/spack_environments/install/linux-rocky9-zen4/gcc-12.3.0/aocc-5.0.0-pvzoj4szpaa63p7yofqyxsffcuubtszn/bin/flang
+        fc: /reannz/project/reannz40001/spack_environments/install/linux-rocky9-zen4/gcc-12.3.0/aocc-5.0.0-pvzoj4szpaa63p7yofqyxsffcuubtszn/bin/flang
+      flags: {}
+      operating_system: rocky9
+      target: x86_64
+      modules: []
+      environment: {}
+      extra_rpaths: []
+  packages:
+    all:
+      target: [zen4]
+    # The Open MPI of foss-2023a, built with AOCC
+    mpi:
+      require: openmpi@4.1.5 %aocc@5.0.0 fabrics=ucx,ucc schedulers=tm +internal-pmix +internal-hwloc +internal-libevent
+    amdblis:
+      require: '@=5.0 %aocc@5.0.0'
+    amdlibflame:
+      require: '@=5.0 %aocc@5.0.0'
+    amdscalapack:
+      require: '@=5.0 %aocc@5.0.0'
+    amdfftw:
+      require: '@=5.0 %aocc@5.0.0'
+    # These have no Fortran modules, so GCC can build them. They are the same as in foss-2023a: UCX with
+    # InfiniBand between nodes, and XPMEM and CMA inside a node
+    ucx:
+      require: '@1.18.1 %gcc@12.3.0 +verbs +rc +ud +dc +dm +ib_hw_tm +mlx5_dv +rdmacm +thread_multiple +xpmem +cma'
+    numactl:
+      require: '@2.0.16 %gcc@12.3.0'
+    ucc:
+      require: '@1.3.0 %gcc@12.3.0'
+    zlib:
+      require: '@1.2.13 %gcc@12.3.0'
+    libaec:
+      require: '%gcc target=zen4'
+    texinfo:
+      require: '%gcc'
+    # VASP dependencies
+    hdf5:
+      require: '@1.14.3 %aocc@5.0.0 +cxx+fortran+hl+mpi+szip'
+    libxc:
+      require: '@6.2.2 %aocc@5.0.0 +kxc+lxc~fhc'
+    wannier90:
+      require: '@3.1.0 %aocc@5.0.0 ~shared~mpi'
+    libbeef:
+      require: '@0.1.1-r16 %aocc@5.0.0'
+    # The system's ssh, which Open MPI only needs outside PBS jobs
+    openssh:
+      require: '@8.7p1'
+      externals:
+      - spec: openssh@8.7p1
+        prefix: /usr
+      buildable: false
+    # The system's Python, which is only used while building
+    python:
+      externals:
+      - spec: python@3.9.18
+        prefix: /usr
+      buildable: false
+    # The system's Perl, which is only used while building
+    perl:
+      externals:
+      - spec: perl@5.32.1
+        prefix: /usr
+      buildable: false

@@ -1,0 +1,25 @@
+# Ignore everything except the files for installing packages, so that installed software, downloads and licensed
+# files cannot be added by accident
+/*
+!/.gitignore
+!/README.md
+!/environments/
+!/pbs_sdk/
+!/spack_config/
+!/spack_repo/
+
+# An environment is only its spack.yaml and spack.lock
+/environments/*/*
+!/environments/*/spack.yaml
+!/environments/*/spack.lock
+
+__pycache__/
+*.log
+.*.sw?
+
+# This repository is public, so licensed files must never be in it
+*.tgz
+*.tar
+*.tar.*
+*.zip
+POTCAR*

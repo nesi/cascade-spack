@@ -1,0 +1,8 @@
+spack:
+  specs:
+  - NAME@VERSION %gcc@12.3.0
+  view: false
+  packages:
+    # The CPU type of Cascade's login and compute nodes
+    all:
+      target: [zen4]
