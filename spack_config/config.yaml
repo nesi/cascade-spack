@@ -1,8 +1,7 @@
-# What you install goes into your home directory. To install for everyone, run this in the shared folder:
-# spack -c config:install_tree:root:$PWD/install install NAME
+# What you install goes in the install folder next to this one: in the shared folder for everyone, or in your own copy
 config:
   install_tree:
-    root: ~/spack/install
+    root: ../install
   source_cache: ~/spack/source_cache
   # The login nodes limit each person to 8 CPUs
   build_jobs: 8

@@ -1,7 +1,7 @@
 # Spack software on Cascade
 
 Settings and recipes for installing software with Spack for the team on Cascade. The shared copy of this repository is
-`/reannz/project/reannz40001/spack_environments`, and the team's software is installed there.
+`/reannz/project/reannz40001/spack`, and the team's software is installed there.
 
 The steps are on Confluence:
 
@@ -16,4 +16,5 @@ The steps are on Confluence:
 | `environments` | What to install (`spack.yaml`) and the exact plan (`spack.lock`). Copy `template` to start |
 | `spack_repo/packages` | Our own recipes, used before Spack's |
 | `spack_config` | Spack's settings |
+| `profile` | The file that loads Spack with these settings |
 | `pbs_sdk` | Headers that Open MPI needs, from OpenPBS v23.06.06. They have their own licence, in `LICENSE` |

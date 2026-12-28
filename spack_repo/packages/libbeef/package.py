@@ -1,7 +1,7 @@
 from spack.package import *
 
 # This release is no longer online
-SOURCES = "/reannz/project/reannz40001/spack_environments/manual_sources/libbeef"
+SOURCES = "/reannz/project/reannz40001/spack/manual_sources/libbeef"
 
 
 class Libbeef(AutotoolsPackage):

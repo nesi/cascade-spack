@@ -27,7 +27,7 @@ packages:
   pbspro:
     externals::
     - spec: pbspro@2025.2.0.20250218043111
-      prefix: /reannz/project/reannz40001/spack_environments/pbs_sdk
+      prefix: /reannz/project/reannz40001/spack/pbs_sdk
     buildable: false
   # The InfiniBand libraries that come with Cascade's network driver
   rdma-core:

@@ -3,7 +3,7 @@ import os
 from spack.package import *
 
 # Files that must not go into Git: the licensed VASP tarball, and patches that contain VASP code
-SOURCES = "/reannz/project/reannz40001/spack_environments/manual_sources/vasp"
+SOURCES = "/reannz/project/reannz40001/spack/manual_sources/vasp"
 
 # What differs between the compilers. For GCC, this is what vasp6.py, the easyblock used on Mahuika, writes.
 # For AMD's compiler (AOCC), it is VASP's own arch/makefile.include.aocc_ompi_aocl_omp. The -march flag is not
