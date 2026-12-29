@@ -2,7 +2,7 @@
 config:
   install_tree:
     root: ../install
-  source_cache: ~/spack/source_cache
+  source_cache: ../source_cache
   ssl_certs: /reannz/project/reannz40001/spack/manual_sources/certificates.pem
   # The login nodes limit each person to 8 CPUs
   build_jobs: 8
