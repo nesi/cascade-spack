@@ -10,10 +10,10 @@ spack:
   - compiler:
       spec: nvhpc@=25.3
       paths:
-        cc: /reannz/project/reannz40001/spack/install/linux-rocky9-x86_64_v3/gcc-11.5.0/nvhpc-25.3-vi562qo5ouyd6irqbcu56rxgiqcvm66b/Linux_x86_64/25.3/compilers/bin/nvc
-        cxx: /reannz/project/reannz40001/spack/install/linux-rocky9-x86_64_v3/gcc-11.5.0/nvhpc-25.3-vi562qo5ouyd6irqbcu56rxgiqcvm66b/Linux_x86_64/25.3/compilers/bin/nvc++
-        f77: /reannz/project/reannz40001/spack/install/linux-rocky9-x86_64_v3/gcc-11.5.0/nvhpc-25.3-vi562qo5ouyd6irqbcu56rxgiqcvm66b/Linux_x86_64/25.3/compilers/bin/nvfortran
-        fc: /reannz/project/reannz40001/spack/install/linux-rocky9-x86_64_v3/gcc-11.5.0/nvhpc-25.3-vi562qo5ouyd6irqbcu56rxgiqcvm66b/Linux_x86_64/25.3/compilers/bin/nvfortran
+        cc: /reannz/project/reannz40001/spack/install/linux-rocky9-x86_64_v3/gcc-12.3.0/nvhpc-25.3-uytyt7xmv5l6r3zu4qr3wvq4dqgk3qqd/Linux_x86_64/25.3/compilers/bin/nvc
+        cxx: /reannz/project/reannz40001/spack/install/linux-rocky9-x86_64_v3/gcc-12.3.0/nvhpc-25.3-uytyt7xmv5l6r3zu4qr3wvq4dqgk3qqd/Linux_x86_64/25.3/compilers/bin/nvc++
+        f77: /reannz/project/reannz40001/spack/install/linux-rocky9-x86_64_v3/gcc-12.3.0/nvhpc-25.3-uytyt7xmv5l6r3zu4qr3wvq4dqgk3qqd/Linux_x86_64/25.3/compilers/bin/nvfortran
+        fc: /reannz/project/reannz40001/spack/install/linux-rocky9-x86_64_v3/gcc-12.3.0/nvhpc-25.3-uytyt7xmv5l6r3zu4qr3wvq4dqgk3qqd/Linux_x86_64/25.3/compilers/bin/nvfortran
       flags: {}
       operating_system: rocky9
       target: x86_64
@@ -26,7 +26,7 @@ spack:
     openmpi:
       externals:
       - spec: openmpi@4.1.5 %nvhpc@=25.3 +cuda
-        prefix: /reannz/project/reannz40001/spack/install/linux-rocky9-x86_64_v3/gcc-11.5.0/nvhpc-25.3-vi562qo5ouyd6irqbcu56rxgiqcvm66b/Linux_x86_64/25.3/comm_libs/12.8/openmpi4/openmpi-4.1.5
+        prefix: /reannz/project/reannz40001/spack/install/linux-rocky9-x86_64_v3/gcc-12.3.0/nvhpc-25.3-uytyt7xmv5l6r3zu4qr3wvq4dqgk3qqd/Linux_x86_64/25.3/comm_libs/12.8/openmpi4/openmpi-4.1.5
       buildable: false
     mpi:
       require: openmpi
