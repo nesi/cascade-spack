@@ -11,6 +11,9 @@ packages:
   vasp:
     permissions:
       read: group
+  orca:
+    permissions:
+      read: group
   # The shared Open MPI, which works with PBS on Cascade
   mpi:
     require: openmpi@4.1.5 %gcc@12.3.0

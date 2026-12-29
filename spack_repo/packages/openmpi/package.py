@@ -6,8 +6,9 @@ class Openmpi(BuiltinOpenmpi):
     __doc__ = BuiltinOpenmpi.__doc__
 
     version("5.0.10", sha256="0acecc4fc218e5debdbcb8a41d182c6b0f1d29393015ed763b2a91d5d7374cc6")
+    version("4.1.8", sha256="466f68e3132a1dc02710cc2011fafced8336d98359fa2dae4dddcfd5719f12a9")
 
-    with when("@4.1.5"):
+    with when("@4.1.5,4.1.8 ~cuda"):
         requires("fabrics=ucx,ucc schedulers=tm +internal-pmix +internal-hwloc +internal-libevent")
         # As in foss-2023a. Spack would use zlib-ng, which is what NIWA's software uses
         requires("^[virtuals=zlib-api] zlib@1.2.13")
