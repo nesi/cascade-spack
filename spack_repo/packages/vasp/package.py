@@ -36,6 +36,12 @@ COMPILERS = {
     },
 }
 
+NVHPC_BUILDS = {
+    ("23.7", "x86_64_v4"): {"GPU": "cc90,cuda12.2", "CPU": "-tp icelake"},
+    ("25.3", "x86_64_v4"): {"GPU": "cc90,cc100,cuda12.8", "CPU": "-tp sapphirerapids"},
+    ("25.3", "zen3"): {"GPU": "cc80,cuda12.8", "CPU": "-tp zen3"},
+}
+
 # What differs between the versions
 VERSIONS = {
     "6.5.1": {"CPP_OPTIONS": "-DMPI_INPLACE -Dlibvaspml -DVASPML_USE_CBLAS", "OBJECTS": ""},
@@ -93,6 +99,25 @@ CXXFLAGS_ML = @CXXFLAGS@
 INCLUDE_ML  = @INCLUDE_ML@
 """
 
+MAKEFILE_INCLUDE_NVHPC = r"""
+NVROOT       = @NVROOT@
+MKLROOT      = @MKLROOT@
+VASP_TARGET_CPU = @CPU@
+
+MKLLIBS      = -L$(MKLROOT)/lib/intel64 -lmkl_intel_lp64 -lmkl_pgi_thread -lmkl_core -pgf90libs -mp -lpthread -lm -ldl
+LLIBS_MKL    = @SCALAPACK@ $(MKLLIBS)
+
+CPP_OPTIONS += -DVASP_HDF5 -DVASP2WANNIER90 -Duse_bse_te
+LLIBS       += @LLIBS@
+LLIBS       += -Wl,-rpath,$(QD)/lib
+INCS        += @INCS@
+
+CPP_OPTIONS += -Dlibvaspml -DVASPML_USE_CBLAS -DVASPML_USE_MKL
+CXX_ML       = mpicxx -mp
+CXXFLAGS_ML  = -O3 -std=c++17
+INCLUDE_ML   = -I$(MKLROOT)/include
+"""
+
 
 class Vasp(MakefilePackage):
     """The Vienna Ab initio Simulation Package (VASP) is a computer program for atomic scale
@@ -101,6 +126,10 @@ class Vasp(MakefilePackage):
 
     CPU build with the VTST tools, VASPsol (VASPsol++ in 6.5.1), HDF5, Wannier90, libxc, DFT-D4 and BEEF,
     following VASP-6.5.1-foss-2023a.eb and VASP-6.4.2-foss-2023a.eb on Mahuika.
+
+    With the NVIDIA HPC SDK (nvhpc), it is a build for NVIDIA GPUs with the VTST tools, HDF5 and Wannier90, following
+    VASP-6.5.1-nvofbf-2023b.eb on Mahuika. VASPsol, libxc, DFT-D4 and BEEF don't work on GPUs. Use one MPI rank per GPU.
+    With target=x86_64_v4 it is for the H200 and B200 nodes, and with target=zen3 for the A100 nodes.
     """
 
     homepage = "https://www.vasp.at"
@@ -199,19 +228,20 @@ class Vasp(MakefilePackage):
     depends_on("lapack")
     depends_on("scalapack")
     depends_on("fftw-api@3")
-    depends_on("hdf5@1.14.3 +cxx +fortran +hl +mpi +szip")
+    depends_on("hdf5@1.14.3 +fortran +hl +mpi")
     # VASP calls the Wannier90 library, which only works without MPI
     depends_on("wannier90@3.1.0 ~shared ~mpi")
-    # with libxc 6, VASP stops at meta-GGAs such as SCAN unless fhc is off
-    depends_on("libxc@6.2.2 +kxc +lxc ~fhc")
-    depends_on("libbeef@0.1.1-r16")
 
-    requires("%gcc@12.3.0", "%aocc", policy="one_of")
+    requires("%gcc@12.3.0", "%aocc", "%nvhpc@23.7", "%nvhpc@25.3", policy="one_of")
 
     with when("%gcc"):
         depends_on("foss@2023a", type="run")
         # Everything uses FlexiBLAS for BLAS and LAPACK, not the OpenBLAS below it
         requires("^[virtuals=blas,lapack] flexiblas")
+        depends_on("hdf5 +cxx +szip")
+        # with libxc 6, VASP stops at meta-GGAs such as SCAN unless fhc is off
+        depends_on("libxc@6.2.2 +kxc +lxc ~fhc")
+        depends_on("libbeef@0.1.1-r16")
         # AMD's compilers AOCC 4.0.0 and 5.0.0 build a DFT-D4 that gives wrong results, so it is left out with them
         depends_on("dftd4@3.7.0", when="@6.5.1")
         depends_on("dftd4@3.5.0", when="@6.4.2")
@@ -230,11 +260,30 @@ class Vasp(MakefilePackage):
         requires("^[virtuals=scalapack] amdscalapack")
         requires("^[virtuals=fftw-api] amdfftw")
         depends_on("openmpi %aocc")
-        depends_on("hdf5 %aocc")
+        depends_on("hdf5 +cxx +szip %aocc")
         depends_on("wannier90 %aocc")
-        depends_on("libxc %aocc")
+        depends_on("libxc@6.2.2 +kxc +lxc ~fhc %aocc")
+        depends_on("libbeef@0.1.1-r16")
+
+    with when("%nvhpc"):
+        requires("@6.5.1")
+        requires("target=x86_64_v4", "target=zen3", policy="one_of")
+        requires("%nvhpc@25.3", when="target=zen3")
+        depends_on("openmpi@4 +cuda")
+        depends_on("intel-oneapi-mkl@2023.2.0 %gcc@11.5.0")
+        depends_on("intel-oneapi-tbb@2022.0.0 %gcc@11.5.0")
+        depends_on("netlib-scalapack@2.2.0 ~shared +pic %nvhpc")
+        depends_on("hdf5 %nvhpc")
+        depends_on("wannier90 %nvhpc")
+        requires("^[virtuals=blas,lapack,fftw-api] intel-oneapi-mkl")
+        requires("^[virtuals=scalapack] netlib-scalapack")
+        requires("^[virtuals=tbb] intel-oneapi-tbb")
 
     sanity_check_is_file = ["bin/vasp_std", "bin/vasp_gam", "bin/vasp_ncl"]
+
+    @property
+    def nvhpc_root(self):
+        return ancestor(self.spec["openmpi"].prefix, 4)
 
     def patch(self):
         apply = which("patch", required=True)
@@ -256,6 +305,12 @@ class Vasp(MakefilePackage):
             filter_file("[COMPLEX(q)::]", "no_w", solvation, string=True)
             declared = "n_sol(:), n_b(:), n_ion(:)"
             filter_file(declared, declared + ", no_w(0)", solvation, string=True)
+
+    @when("%nvhpc")
+    def patch(self):
+        apply = which("patch", required=True)
+        apply("-p1", "-i", "vtst-patch/VASP_6.5.1_VTST_213.patch")
+        install_tree("vtst", "src")
 
     def edit(self, spec, prefix):
         incs = []
@@ -290,6 +345,25 @@ class Vasp(MakefilePackage):
         with open("makefile.include", "w") as f:
             f.write(makefile)
 
+    @when("%nvhpc")
+    def edit(self, spec, prefix):
+        options = NVHPC_BUILDS[(str(spec.compiler.version), str(spec.target))]
+        values = {
+            "NVROOT": self.nvhpc_root,
+            "CPU": options["CPU"],
+            "MKLROOT": spec["intel-oneapi-mkl"].package.component_prefix,
+            "SCALAPACK": spec["netlib-scalapack"].libs.ld_flags,
+            "LLIBS": f"-L{spec['hdf5'].prefix.lib} -lhdf5_fortran -L{spec['wannier90'].prefix.lib} -lwannier",
+            "INCS": f"-I{spec['hdf5'].prefix.include}",
+        }
+        added = MAKEFILE_INCLUDE_NVHPC
+        for name, value in values.items():
+            added = added.replace(f"@{name}@", str(value))
+        copy(join_path("arch", "makefile.include.nvhpc_ompi_mkl_omp_acc"), "makefile.include")
+        filter_file(r"-gpu=cc\S+", f"-gpu={options['GPU']}", "makefile.include")
+        with open("makefile.include", "a") as f:
+            f.write(added)
+
     @run_after("edit", when="%aocc")
     def adjust_makefile_for_aocc(self):
         if self.spec.satisfies("%aocc@5:"):
@@ -310,6 +384,12 @@ class Vasp(MakefilePackage):
     def install(self, spec, prefix):
         install_tree("bin", prefix.bin)
         install("makefile.include", prefix)
+
+    @when("%nvhpc")
+    def setup_run_environment(self, env):
+        env.set("NO_STOP_MESSAGE", "1")
+        if self.spec.satisfies("%nvhpc@23.7"):
+            env.append_path("LD_LIBRARY_PATH", join_path(self.nvhpc_root, "cuda", "12.2", "lib64"))
 
     @property
     def download_instr(self):

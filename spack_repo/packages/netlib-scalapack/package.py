@@ -12,4 +12,4 @@ class NetlibScalapack(BuiltinNetlibScalapack):
     )
 
     # As in foss-2023a. Without this, Spack may use the OpenBLAS below FlexiBLAS
-    requires("^[virtuals=blas,lapack] flexiblas", when="@2.2.0,2.2.2")
+    requires("^[virtuals=blas,lapack] flexiblas", when="@2.2.0,2.2.2 %gcc")
