@@ -22,9 +22,13 @@ class Orca(Package):
     )
 
     depends_on("openmpi@4.1.8 ~cuda %gcc@12.3.0", type="run")
+    depends_on("py-torch@2.12.1 maths=aocl", type="build", when="@7.0.0")
 
     def install(self, spec, prefix):
         install_tree(".", prefix.bin)
+        if spec.satisfies("^py-torch"):
+            torch = find_libraries("libtorch", spec["py-torch"].prefix, recursive=True)
+            symlink(torch.directories[0], prefix.bin.lib.libtorch)
 
     def setup_run_environment(self, env):
         env.prepend_path("LD_LIBRARY_PATH", self.spec["openmpi"].prefix.lib)
