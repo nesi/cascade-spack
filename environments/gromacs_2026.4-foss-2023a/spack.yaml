@@ -1,0 +1,27 @@
+spack:
+  specs:
+  - gromacs@2026.4 ^foss@2023a
+  concretizer:
+    unify: true
+    duplicates:
+      strategy: full
+  view: false
+  packages:
+    all:
+      target: [zen4]
+    openssh:
+      require: '@8.7p1'
+      externals:
+      - spec: openssh@8.7p1
+        prefix: /usr
+      buildable: false
+    python:
+      externals:
+      - spec: python@3.9.18
+        prefix: /usr
+      buildable: false
+    perl:
+      externals:
+      - spec: perl@5.32.1
+        prefix: /usr
+      buildable: false
