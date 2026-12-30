@@ -1,0 +1,15 @@
+spack:
+  specs:
+  - py-torch@2.12.1 maths=mkl target=zen4
+  concretizer:
+    unify: true
+    duplicates:
+      strategy: full
+  view: false
+  packages:
+    all:
+      target: [zen4]
+    intel-oneapi-mkl:
+      require: target=x86_64_v4
+    intel-oneapi-tbb:
+      require: target=x86_64_v4
