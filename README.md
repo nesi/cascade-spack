@@ -6,7 +6,8 @@ Settings and recipes for installing software with Spack for the team on Cascade.
 The steps are on Confluence:
 
 - [Initial Spack Setup on Cascade](https://reannz.atlassian.net/wiki/spaces/RST/pages/5571280921): how this was made
-- [Installing Packages on Cascade](https://reannz.atlassian.net/wiki/spaces/RST/pages/5567447058): add or remove software
+- [Installing Packages on Cascade](https://reannz.atlassian.net/wiki/spaces/RST/pages/5567447058): add software
+- [Uninstalling a Package using Spack](https://reannz.atlassian.net/wiki/spaces/RST/pages/5572526082): remove software
 
 **This repository is public. Never add licensed files, or patches that contain licensed code.** They go in
 `manual_sources` in the shared folder, which is not part of this repository.
