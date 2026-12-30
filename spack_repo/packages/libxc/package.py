@@ -2,8 +2,12 @@ from spack.package import *
 from spack.pkg.builtin.libxc import Libxc as BuiltinLibxc
 
 
-class Libxc(BuiltinLibxc):
+class Libxc(BuiltinLibxc, CMakePackage):
     __doc__ = BuiltinLibxc.__doc__
+
+    build_system(
+        conditional("cmake", when="@7:"), conditional("autotools", when="@:6"), default="autotools"
+    )
 
     variant(
         "fhc",
@@ -17,3 +21,12 @@ class Libxc(BuiltinLibxc):
         if self.spec.satisfies("~fhc"):
             args.append("--disable-fhc")
         return args
+
+    def cmake_args(self):
+        return [
+            self.define_from_variant("BUILD_SHARED_LIBS", "shared"),
+            self.define("BUILD_TESTING", False),
+            self.define("ENABLE_FORTRAN", True),
+            self.define("DISABLE_KXC", self.spec.satisfies("~kxc ~lxc")),
+            self.define("DISABLE_LXC", self.spec.satisfies("~lxc")),
+        ]
